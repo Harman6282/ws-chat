@@ -8,7 +8,7 @@ import {
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
-  username: varchar("username", { length: 50 }).notNull().unique(),
+  username: varchar("username", { length: 50 }).notNull(),
   createdAt: timestamp("created_at", {
     withTimezone: true,
   })
