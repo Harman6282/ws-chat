@@ -3,7 +3,9 @@ dotenv.config();
 import express from "express";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import { prisma } from "./prisma.ts";
+import { db } from "./config/db.ts";
+import { users, messages } from "./db/schema.ts";
+
 const app = express();
 const server = createServer(app);
 
@@ -45,7 +47,10 @@ app.post("/user", async (req, res) => {
     });
   }
 
-  const user = await prisma.user.create(name);
+  const user = await db.insert(users).values({ username: name }).returning({
+    id: users.id,
+    username: users.username,
+  });
 
   if (!user) {
     res.status(500).json({
