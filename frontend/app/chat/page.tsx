@@ -75,14 +75,22 @@ function page() {
                 className={`flex ${isMe ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[70%] px-3 py-2 rounded-lg text-sm wrap-break-words
+                  className={`max-w-[70%] px-2  rounded-lg text-sm wrap-break-words
                 ${
                   isMe
                     ? "bg-violet-700 text-white rounded-br-none"
                     : "bg-neutral-700 text-white rounded-bl-none"
                 }`}
                 >
-                  {msg.content}
+                  {!isMe && (
+                    <p className="text-xs text-blue-300 mt-1 ">
+                      {user?.username}
+                    </p>
+                  )}
+                 <p className="text-xl">
+                  
+                   {msg.content}
+                  </p>
                 </div>
               </div>
             );
